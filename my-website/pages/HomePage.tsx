@@ -25,7 +25,7 @@ const reservations = [
 
 function AirbnbLogo() {
   return (
-    <a className="brand" href="#top" aria-label="Airbnb home">
+    <a className="brand" href="/" aria-label="Airbnb home">
       <img className="logo-icon" src="/assets/airbnb-logo.png" alt="Airbnb" />
     </a>
   );
@@ -33,12 +33,12 @@ function AirbnbLogo() {
 
 function StayCard({ stay, saved, onSave }: { stay: Stay; saved: boolean; onSave: () => void }) {
   return (
-    <article className="stay-card">
+    <article className="stay-card" onClick={() => { window.location.href = "/listing"; }} style={{ cursor: "pointer" }}>
       <div className="stay-image-wrapper">
         <img src={`${assetPath}/${stay.image}`} alt={stay.name} className="stay-image" />
         <button
           className={`heart-button ${saved ? "saved" : ""}`}
-          onClick={onSave}
+          onClick={(e) => { e.stopPropagation(); onSave(); }}
           aria-label={saved ? `Remove ${stay.name} from saved homes` : `Save ${stay.name}`}
           aria-pressed={saved}
         >
@@ -58,7 +58,7 @@ function StayCard({ stay, saved, onSave }: { stay: Stay; saved: boolean; onSave:
 
 function ReservationCard({ reservation }: { reservation: typeof reservations[0] }) {
   return (
-    <article className="reservation-card">
+    <article className="reservation-card" onClick={() => { window.location.href = "/listing"; }} style={{ cursor: "pointer" }}>
       <div className="reservation-image-wrapper">
         <img src={`${assetPath}/${reservation.image}`} alt={reservation.name} className="reservation-image" />
       </div>
