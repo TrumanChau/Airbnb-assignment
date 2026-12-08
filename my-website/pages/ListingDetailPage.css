@@ -1,0 +1,765 @@
+/* ── ListingDetailPage.css ──
+   Built to match Figma Listing Detail design (1440px desktop only).
+   Uses exact measurements from spec.
+*/
+
+/* ── Base ── */
+.listing-page {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #222222;
+  min-height: 100vh;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header (80px margins) ── */
+.listing-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px 80px;
+  border-bottom: 1px solid #ebebeb;
+  background: #ffffff;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  justify-self: start;
+}
+
+.logo-icon {
+  height: 32px;
+  width: auto;
+}
+
+.header-search {
+  justify-self: center;
+}
+
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 24px;
+  border: 1px solid #dddddd;
+  border-radius: 40px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  font-size: 14px;
+  color: #222222;
+}
+
+.search-pill .divider {
+  color: #dddddd;
+  font-size: 12px;
+}
+
+.search-pill .placeholder {
+  color: #717171;
+  font-weight: 400;
+}
+
+.search-circle {
+  background: #ff385c;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-self: end;
+}
+
+.header-nav a {
+  font-size: 14px;
+  color: #222222;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header-nav a:hover {
+  text-decoration: underline;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid #dddddd;
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 5px 5px 5px 12px;
+}
+
+/* ── Main Content ── */
+.listing-content {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ── Title Row (80px margins, 40px below header) ── */
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 40px 80px 0;
+  margin-bottom: 24px;
+}
+
+.title-row h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+  color: #222222;
+}
+
+.title-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.action-btn:hover {
+  background: #f7f7f7;
+}
+
+.action-btn.saved {
+  color: #ff385c;
+}
+
+/* ── Photo Gallery (80px margins, 1280px max width, 567px tall, 9px gap) ── */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 9px;
+  padding: 0 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 567px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gallery-main,
+.gallery-side {
+  overflow: hidden;
+}
+
+.gallery-main img,
+.gallery-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-side {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gallery-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  flex: 1;
+}
+
+.gallery-item-relative {
+  position: relative;
+}
+
+.show-all-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #222222;
+}
+
+/* ── Two-column layout (160px margins, 1120px max width, 80px below photos) ── */
+.listing-layout {
+  display: grid;
+  grid-template-columns: 653px 373px;
+  gap: 94px;
+  padding: 80px 160px 0;
+  max-width: 1120px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.listing-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.listing-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Property Summary ── */
+.property-summary {
+  padding-bottom: 32px;
+  border-bottom: 1px solid #ebebeb;
+  margin-bottom: 32px;
+}
+
+.property-summary h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #222222;
+}
+
+.summary-details {
+  font-size: 16px;
+  color: #222222;
+  margin: 0;
+}
+
+/* ── Guest Favourite ── */
+.guest-favourite {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  border-bottom: 1px solid #ebebeb;
+  margin-bottom: 32px;
+}
+
+.favourite-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.favourite-box strong {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.favourite-box span {
+  font-size: 14px;
+  color: #717171;
+}
+
+.rating-display {
+  display: flex;
+  gap: 32px;
+}
+
+.rating-score,
+.review-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.rating-score b,
+.review-count b {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  color: #222222;
+}
+
+.review-count span {
+  font-size: 14px;
+  color: #717171;
+}
+
+/* ── Highlights (24px between rows) ── */
+.highlights {
+  padding-bottom: 32px;
+  border-bottom: 1px solid #ebebeb;
+  margin-bottom: 32px;
+}
+
+.highlights h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+  color: #222222;
+}
+
+.highlights ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.highlights li:last-child {
+  border-bottom: none;
+}
+
+.highlight-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  flex-shrink: 0;
+  color: #222222;
+  margin-top: 2px;
+}
+
+.highlight-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.highlight-content strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.highlight-content span {
+  font-size: 14px;
+  color: #717171;
+  line-height: 1.5;
+}
+
+.learn-more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #717171;
+  margin: 24px 0 0 0;
+  cursor: pointer;
+}
+
+.learn-more:hover {
+  text-decoration: underline;
+}
+
+/* ── Translation Notice (8px corners) ── */
+.translation-notice {
+  background: #f7f7f7;
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  font-size: 14px;
+  color: #717171;
+}
+
+.show-original {
+  color: #222222;
+  text-decoration: underline;
+  font-weight: 500;
+  margin-left: auto;
+}
+
+/* ── About This Place (12px corners on button) ── */
+.about-place {
+  padding-bottom: 32px;
+  border-bottom: 1px solid #ebebeb;
+  margin-bottom: 32px;
+}
+
+.about-place h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: #222222;
+}
+
+.about-place p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #222222;
+  margin: 0 0 12px 0;
+}
+
+.show-more-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+  margin-top: 8px;
+}
+
+.show-more-btn:hover {
+  color: #ff385c;
+}
+
+/* ── Where You'll Sleep (16px between cards, 8px corners on images) ── */
+.sleeping-arrangements {
+  margin-bottom: 32px;
+}
+
+.sleeping-arrangements h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: #222222;
+}
+
+.bedroom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.bedroom-card {
+  border: 1px solid #ebebeb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.bedroom-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px 8px 0 0;
+}
+
+.bedroom-card span {
+  display: block;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222222;
+}
+
+/* ── Reservation Card (373px wide, 532px tall, 12px corners, soft shadow) ── */
+.reservation-card {
+  width: 373px;
+  height: 532px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.reservation-header {
+  margin-bottom: 20px;
+}
+
+.price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.price-original {
+  font-size: 16px;
+  color: #717171;
+  text-decoration: line-through;
+}
+
+.price-amount {
+  font-size: 22px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.price-unit {
+  font-size: 16px;
+  color: #222222;
+}
+
+.reservation-rating {
+  font-size: 14px;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reservation-rating svg {
+  color: #222222;
+}
+
+/* Booking fields */
+.reservation-fields {
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #dddddd;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-right: 1px solid #dddddd;
+}
+
+.field.full {
+  border-right: none;
+}
+
+.field:last-child {
+  border-right: none;
+}
+
+.field-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #222222;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.field-value {
+  font-size: 14px;
+  color: #222222;
+  margin-top: 2px;
+}
+
+/* Reserve button (8px corners) */
+.reserve-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(to right, #e61e4d, #e31c5f, #d70466);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.reserve-btn:hover {
+  opacity: 0.9;
+}
+
+.charge-note {
+  font-size: 14px;
+  color: #717171;
+  text-align: center;
+  margin: 0 0 20px 0;
+}
+
+/* Price breakdown */
+.price-breakdown {
+  border-top: 1px solid #ebebeb;
+  padding-top: 20px;
+  margin-top: auto;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #222222;
+}
+
+.price-row.total {
+  border-top: 1px solid #ebebeb;
+  padding-top: 16px;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.price-row.total strong {
+  font-weight: 600;
+  color: #222222;
+}
+
+/* ── Report Listing Link ── */
+.report-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #222222;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0 24px;
+}
+
+.report-link:hover {
+  color: #ff385c;
+}
+
+/* ── Inspiration (48px margins, same as Home page) ── */
+.inspiration {
+  background: #f7f7f7;
+  padding: 60px 48px;
+  text-align: center;
+  margin-top: 250px;
+}
+
+.inspiration h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 24px 0;
+}
+
+.inspiration-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.inspiration-tabs button {
+  font-size: 14px;
+  color: #717171;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.inspiration-tabs button:hover {
+  background: #ebebeb;
+}
+
+/* ── Footer (48px margins, same as Home page) ── */
+.footer {
+  background: #f7f7f7;
+  border-top: 1px solid #ebebeb;
+  padding: 60px 48px 40px;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+.footer h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer li {
+  font-size: 14px;
+  color: #717171;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.footer li:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #ebebeb;
+  font-size: 12px;
+  color: #717171;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-bottom span {
+  cursor: pointer;
+}
+
+.footer-bottom span:hover {
+  text-decoration: underline;
+}

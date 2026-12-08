@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "pages": [
+    { "name": "Home", "path": "/", "entry": "my-website/pages/HomePage.tsx" },
+    { "name": "ListingDetail", "path": "/listing", "entry": "my-website/pages/ListingDetailPage.tsx" }
+  ],
+  "title": "Airbnb",
+  "locale": "en"
+}

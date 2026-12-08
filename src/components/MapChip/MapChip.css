@@ -1,0 +1,64 @@
+/* MapChip — semantic/layout tokens only. No primitives (G1). */
+.ds-map-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  font-family: var(--font-sans);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ds-map-chip:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.ds-map-chip:active:not(:disabled) {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.ds-map-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 calc(var(--spacing) * 0.5) var(--color-text);
+}
+
+.ds-map-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Selected state */
+.ds-map-chip--selected {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Viewed state */
+.ds-map-chip--viewed {
+  background: var(--color-border);
+  border-color: var(--color-text-disabled);
+}
+
+/* Favorited state */
+.ds-map-chip--favorited {
+  padding-right: calc(var(--spacing) * 3);
+}
+
+.ds-map-chip__heart {
+  display: flex;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  color: var(--color-primary);
+}

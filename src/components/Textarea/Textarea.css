@@ -1,0 +1,87 @@
+/* Textarea — semantic/layout tokens only. No primitives (G1). */
+.ds-textarea {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-textarea__label {
+  font-size: calc(var(--spacing) * 4.5);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-textarea__field-wrapper {
+  position: relative;
+  display: inline-grid;
+  place-items: start;
+}
+
+.ds-textarea__field {
+  min-height: calc(var(--spacing) * 31.5);
+  width: calc(var(--spacing) * 165);
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-text-disabled);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-regular);
+  resize: vertical;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-textarea__field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.ds-textarea__field:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.ds-textarea__field:focus-visible {
+  outline: none;
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 calc(var(--spacing) * 0.5) var(--color-text);
+}
+
+.ds-textarea__field:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-surface);
+  cursor: not-allowed;
+}
+
+/* Error state */
+.ds-textarea__field[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  border-width: var(--border-width-thick);
+}
+
+/* Resize handle */
+.ds-textarea__resize-handle {
+  position: absolute;
+  right: calc(var(--spacing) * 2);
+  bottom: calc(var(--spacing) * 2);
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.ds-textarea__help {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.ds-textarea__help--invalid {
+  color: var(--color-danger);
+}
+
+/* Size variants */
+.ds-textarea--sm .ds-textarea__field { min-height: calc(var(--spacing) * 20); }
+.ds-textarea--md .ds-textarea__field { min-height: calc(var(--spacing) * 31.5); }
+.ds-textarea--lg .ds-textarea__field { min-height: calc(var(--spacing) * 40); }

@@ -1,0 +1,111 @@
+/* Review — semantic/layout tokens only. No primitives (G1). */
+.ds-review {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+/* Review variant */
+.ds-review--review {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+  width: calc(var(--spacing) * 142);
+}
+
+.ds-review__avatar {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--color-border-strong);
+}
+
+.ds-review__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-review__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-review__header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+}
+
+.ds-review__name {
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-review__date {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.ds-review__comment {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  line-height: var(--leading-normal);
+}
+
+/* Review Scale variant */
+.ds-review--scale {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  width: calc(var(--spacing) * 77);
+}
+
+.ds-review__rating {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-review__rating-label {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  width: calc(var(--spacing) * 44);
+}
+
+.ds-review__rating-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  flex: 1;
+}
+
+.ds-review__rating-track {
+  position: relative;
+  width: calc(var(--spacing) * 26);
+  height: calc(var(--spacing) * 1);
+  background: var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.ds-review__rating-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--color-text);
+  border-radius: var(--radius-sm);
+}
+
+.ds-review__rating-score {
+  font-size: calc(var(--spacing) * 3);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  line-height: calc(var(--spacing) * 6.5);
+}
